@@ -2,6 +2,7 @@
 
 :root {
   --csc-text-dark:        #002930;
+  --csc-link-teal:        #02596e;  /* links, from the official template */
   --csc-text-light:       #ffffff;
   --csc-bg-light-peach:   #fff8f5;
   --csc-bg-peach:         #ffeee5;
@@ -463,14 +464,16 @@ html.print-pdf .reveal .slide-number {
  * LINKS
  *********************************************/
 .reveal a {
-  color: var(--csc-dark-blue);
-  text-decoration: none;
+  color: var(--csc-link-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
   -webkit-transition: color .15s ease;
   -moz-transition: color .15s ease;
   transition: color .15s ease; }
 
 .reveal a:hover {
-  color: var(--csc-mid-blue);
+  color: var(--csc-text-dark);
   text-shadow: none;
   border: none; }
 
@@ -493,6 +496,11 @@ html.print-pdf .reveal .slide-number {
   margin-left: auto;
   margin-right: auto;
   display: block;
+}
+
+/* No underline for image links (e.g. the licence badge) */
+.reveal a:has(> img) {
+  text-decoration: none;
 }
 
 .reveal a img {
@@ -636,10 +644,6 @@ html.print-pdf .reveal .slide-number {
  *
  * The "Follow us" links are added by template.html.
  */
-
-:root {
-  --csc-link-teal: #02596e;
-}
 
 .reveal .slides section.slide.author,
 .reveal .slides .pdf-page section.slide.author {
