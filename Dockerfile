@@ -83,6 +83,7 @@ RUN wget https://github.com/hakimel/reveal.js/archive/refs/tags/4.4.0.zip -O tmp
 RUN wget https://github.com/mathjax/MathJax/archive/refs/tags/3.2.2.zip -O tmp.zip && \
     unzip tmp.zip 'MathJax-3.2.2/LICENSE' -d /slidefactory && \
     unzip tmp.zip 'MathJax-3.2.2/es5/tex-chtml-full.js' -d /slidefactory && \
+    unzip tmp.zip 'MathJax-3.2.2/es5/tex-svg-full.js' -d /slidefactory && \
     unzip tmp.zip 'MathJax-3.2.2/es5/input/tex/extensions/*' -d /slidefactory && \
     unzip tmp.zip 'MathJax-3.2.2/es5/output/chtml/fonts/woff-v2/*' -d /slidefactory && \
     unzip tmp.zip 'MathJax-3.2.2/es5/adaptors/*' -d /slidefactory && \

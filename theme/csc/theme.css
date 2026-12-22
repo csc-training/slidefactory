@@ -2,6 +2,7 @@
 
 :root {
   --csc-text-dark:        #002930;
+  --csc-link-teal:        #02596e;  /* links, from the official template */
   --csc-text-light:       #ffffff;
   --csc-bg-light-peach:   #fff8f5;
   --csc-bg-peach:         #ffeee5;
@@ -29,6 +30,9 @@
   --xmargin:  74px;
   --ymargin:  84px;
   --fontsize: 50px;
+  /* Space kept free for the logo(s) in the top-right corner of normal
+   * slides: slide width - logo left edge (1772px) + 40px gap */
+  --logo-clearance: 188px;
 }
 /* Fonts */
 :root {
@@ -152,6 +156,10 @@ html.print-pdf .reveal .slide-number {
 }
 .reveal section.slide h1:first-child {
   padding-bottom: 1.7em;
+}
+/* Wrap long headings on normal slides before they reach the logo(s) */
+.reveal section.slide:not(.title):not(.section):not(.author) > h1:first-child {
+  max-width: calc(var(--xsize) - var(--xmargin) - var(--logo-clearance));
 }
 .reveal section.slide h2:first-child,
 .reveal section.slide h3:first-child,
@@ -456,14 +464,16 @@ html.print-pdf .reveal .slide-number {
  * LINKS
  *********************************************/
 .reveal a {
-  color: var(--csc-dark-blue);
-  text-decoration: none;
+  color: var(--csc-link-teal);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
   -webkit-transition: color .15s ease;
   -moz-transition: color .15s ease;
   transition: color .15s ease; }
 
 .reveal a:hover {
-  color: var(--csc-mid-blue);
+  color: var(--csc-text-dark);
   text-shadow: none;
   border: none; }
 
@@ -486,6 +496,11 @@ html.print-pdf .reveal .slide-number {
   margin-left: auto;
   margin-right: auto;
   display: block;
+}
+
+/* No underline for image links (e.g. the licence badge) */
+.reveal a:has(> img) {
+  text-decoration: none;
 }
 
 .reveal a img {
@@ -589,7 +604,7 @@ html.print-pdf .reveal .slide-number {
   max-width:  calc(0.6 * var(--xsize));
 }
 .reveal section.slide.title p.license img {
-  width:  160px;
+  width:  240px;
   height: auto;
   flex-shrink: 0;
 }
@@ -612,30 +627,114 @@ html.print-pdf .reveal .slide-number {
   font-size: 0.8em;
 }
 
-/* Author slide */
+/* Author slide
+ *
+ * Layout follows the official CSC presentation template (2026). Positions are
+ * in slide pixels (1920x1080) and match the background in img/author.svg,
+ * which also draws the photo frame.
+ *
+ *   # Thank you! {.author}
+ *   ![](photo.jpg)
+ *   ::: name
+ *   Name and title
+ *   :::
+ *   ::: contact
+ *   Contact information
+ *   :::
+ *
+ * The "Follow us" links are added by template.html.
+ */
 
 .reveal .slides section.slide.author,
 .reveal .slides .pdf-page section.slide.author {
-  margin-top:  calc(0.58 * var(--ysize))                  !important;
-  margin-left: calc(0.24 * var(--xsize))                  !important;
+  margin-top:   0                                         !important;
+  margin-left:  0                                         !important;
+  margin-right: 0                                         !important;
+  max-width:    var(--xsize)                              !important;
+  width:        var(--xsize);
+  height:       var(--ysize);
 }
 .reveal section.slide.author {
-  text-align:    left;
-  font-size:     0.5em;
+  text-align:  left;
+  font-size:   31.5px;
+  line-height: 1.4;
 }
+.reveal section.slide.author > * {
+  position: absolute;
+  margin:   0;
+  padding:  0;
+}
+
+/* "Thank you" heading */
 .reveal section.slide.author h1,
-.reveal section.slide.author div {
-  padding-bottom: 1.4em;
-}
-.reveal section.slide.author h1 {
+.reveal section.slide.author h1:first-child {
+  top:         397px;
+  left:        372px;
+  width:       1460px;
+  font-size:   70px;
+  line-height: 1.1;
   font-weight: bold;
+  padding:     0;
+}
+
+/* Photo: fills the white frame drawn in the background */
+.reveal section.slide.author p:has(> img) {
+  top:  562.5px;
+  left: 376.5px;
 }
 .reveal section.slide.author img {
-  position: absolute;
-  top:   0;
-  left:  calc(-0.167 * var(--xsize));
-  width: calc(0.142 * var(--xsize));
+  display:    block;
+  width:      322.5px;
+  height:     328.5px;
   max-width:  unset;
   max-height: unset;
-  border: 0;
+  object-fit: cover;
+  margin:     0;
+  border:     0;
+}
+
+/* Name and title, contact information */
+.reveal section.slide.author > div:not(.follow-us) {
+  left:  735px;
+  width: 497px;
+}
+.reveal section.slide.author > div:not(.follow-us):nth-of-type(1) {
+  top: 560px;
+}
+.reveal section.slide.author > div:not(.follow-us):nth-of-type(2) {
+  top: 672px;
+}
+.reveal section.slide.author > div p {
+  margin: 0;
+}
+
+/* Follow us */
+.reveal section.slide.author .follow-us {
+  top:         554px;
+  left:        1290px;
+  line-height: 57.6px;
+}
+.reveal section.slide.author .follow-us p {
+  margin:      0;
+  font-weight: bold;
+}
+.reveal section.slide.author .follow-us ul {
+  display:    block;
+  margin:     0;
+  padding:    0;
+  list-style: none;
+}
+.reveal section.slide.author .follow-us li {
+  margin:      0;
+  padding:     0;
+  line-height: 57.6px;
+}
+.reveal section.slide.author .follow-us li::before {
+  content: none;
+}
+.reveal section.slide.author .follow-us a {
+  color:                     var(--csc-link-teal);
+  text-decoration:           underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset:     2px;
 }
