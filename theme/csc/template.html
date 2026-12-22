@@ -84,9 +84,9 @@ $endfor$
 $if(license)$
   <p class="license">
     <a href="https://creativecommons.org/licenses/$license$/4.0/" target="_blank" rel="license noopener">
-      <img src="https://licensebuttons.net/l/$license$/4.0/88x31.png" alt="CC $license$ 4.0">
+      <img src="https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/$license$.svg" alt="CC $license$ 4.0">
     </a>
-    <span class="license-note">This material is licensed under the license above, unless otherwise stated.</span>
+    <span class="license-note">$if(license-note)$$license-note$$else$This material is licensed under the license above, unless otherwise stated.$endif$</span>
   </p>
 $endif$
 </section>
@@ -115,6 +115,28 @@ $body$
 $if(mathjax)$
   <script src="$revealjs-url$/plugin/math/math.js"></script>
 $endif$
+
+  <script>
+      // Add the "Follow us" links to author slides, unless the slide
+      // already has its own block (::: follow-us in the markdown).
+      (function () {
+        var links = [
+          ['LinkedIn',  'https://www.linkedin.com/company/csc---it-center-for-science/'],
+          ['Instagram', 'https://www.instagram.com/cscfi/'],
+          ['Facebook',  'https://www.facebook.com/CSCfi'],
+          ['YouTube',   'https://www.youtube.com/@CscFi'],
+          ['csc.fi',    'https://csc.fi/']
+        ];
+        var items = links.map(function (l) {
+          return '<li><a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a></li>';
+        }).join('');
+        document.querySelectorAll('.reveal .slides section.author').forEach(function (slide) {
+          if (slide.querySelector('.follow-us')) return;
+          slide.insertAdjacentHTML('beforeend',
+            '<div class="follow-us"><p>Follow us</p><ul>' + items + '</ul></div>');
+        });
+      })();
+  </script>
 
   <script>
 

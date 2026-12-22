@@ -5,6 +5,7 @@ to: revealjs
 variables:
     width: 1920
     height: 1080
+    margin: 0
     history: true
     center: false
     controls: true
